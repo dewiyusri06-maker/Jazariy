@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tajwid Bagian 3 - Matan Al-Muqaddimah Al-Jazariyyah</title>
+    <style>
+        :root {
+            --bg-cream: #FDF8F5;
+            --card-white: #FFFFFF;
+            --pastel-mint: #D4E9E2;
+            --pastel-mint-dark: #74A892;
+            --pastel-peach: #FCE1D6;
+            --pastel-peach-dark: #E08E79;
+            --pastel-lavender: #E6E0F8;
+            --pastel-lavender-dark: #8C7AE6;
+            --text-dark: #4A4A4A;
+            --text-muted: #7A7A7A;
+            --correct-bg: #DDF3E4;
+            --correct-border: #68B984;
+            --wrong-bg: #FADBD8;
+            --wrong-border: #E74C3C;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-cream);
+            background-image: radial-gradient(var(--pastel-mint) 1.5px, transparent 1.5px), radial-gradient(var(--pastel-peach) 1.5px, var(--bg-cream) 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            background: linear-gradient(135deg, var(--pastel-mint), var(--pastel-lavender));
+            padding: 20px 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-bottom: 3px solid #FFF;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #3D5A58;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            color: #5C7674;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .ornament {
+            display: inline-block;
+            vertical-align: middle;
+            margin: 0 8px;
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 720px;
+            padding: 25px 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card {
+            background: var(--card-white);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(116, 168, 146, 0.12);
+            border: 2px solid var(--pastel-mint);
+            transition: all 0.3s ease;
+        }
+
+        .welcome-box {
+            text-align: center;
+        }
+
+        .welcome-box h2 {
+            color: #3D5A58;
+            margin-bottom: 12px;
+            font-size: 1.5rem;
+        }
+
+        .welcome-box p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .bab-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        @media (min-width: 600px) {
+            .bab-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .bab-item {
+            background: var(--bg-cream);
+            border: 2px dashed var(--pastel-peach-dark);
+            border-radius: 16px;
+            padding: 15px 10px;
+            text-align: center;
+        }
+
+        .bab-item span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--pastel-peach-dark);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .bab-item strong {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--pastel-mint-dark), #5D937D);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 5px 15px rgba(116, 168, 146, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(116, 168, 146, 0.4);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .badge-bab {
+            background-color: var(--pastel-lavender);
+            color: #5343A8;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 10px;
+            background-color: #EFEFEF;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--pastel-mint-dark), var(--pastel-lavender-dark));
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #2F3E3D;
+        }
+
+        .arab {
+            font-family: 'Traditional Arabic', 'Amiri', serif;
+            font-size: 1.6rem;
+            color: #2B5B4E;
+            padding: 0 4px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background-color: var(--bg-cream);
+            border: 2px solid #EAE2DC;
+            border-radius: 14px;
+            padding: 14px 18px;
+            text-align: left;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background-color: var(--pastel-peach);
+            border-color: var(--pastel-peach-dark);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-letter {
+            background: #FFF;
+            border: 1.5px solid #D5CCC5;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .option-btn.correct {
+            background-color: var(--correct-bg);
+            border-color: var(--correct-border);
+            color: #1E5631;
+        }
+
+        .option-btn.correct .option-letter {
+            background-color: var(--correct-border);
+            color: white;
+            border-color: var(--correct-border);
+        }
+
+        .option-btn.wrong {
+            background-color: var(--wrong-bg);
+            border-color: var(--wrong-border);
+            color: #78281F;
+        }
+
+        .option-btn.wrong .option-letter {
+            background-color: var(--wrong-border);
+            color: white;
+            border-color: var(--wrong-border);
+        }
+
+        .explanation-box {
+            margin-top: 20px;
+            background-color: #F4F9F7;
+            border-left: 5px solid var(--pastel-mint-dark);
+            border-radius: 12px;
+            padding: 16px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .explanation-box h4 {
+            color: #3D5A58;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        .explanation-box p {
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: #4A5D5B;
+        }
+
+        .next-btn-container {
+            margin-top: 20px;
+            text-align: right;
+            display: none;
+        }
+
+        .result-box {
+            text-align: center;
+            display: none;
+        }
+
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--pastel-mint), var(--pastel-peach));
+            border: 5px solid #FFF;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .score-circle span {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #3D5A58;
+        }
+
+        .score-circle small {
+            font-size: 0.85rem;
+            color: #5C7674;
+            font-weight: 700;
+        }
+
+        .result-message {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #3D5A58;
+            margin-bottom: 10px;
+        }
+
+        .result-detail {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            width: 100%;
+            text-align: center;
+            padding: 16px;
+            background-color: rgba(255, 255, 255, 0.75);
+            border-top: 2px solid var(--pastel-peach);
+            font-weight: 700;
+            color: #5C7674;
+            font-size: 0.95rem;
+            margin-top: auto;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>
+            <svg class="ornament" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3D5A58" stroke-width="2">
+                <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"></polygon>
+            </svg>
+            Tajwid
+            <svg class="ornament" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3D5A58" stroke-width="2">
+                <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"></polygon>
+            </svg>
+        </h1>
+        <p>Latihan Soal Matan Al-Muqaddimah Al-Jazariyyah (Bagian 3)</p>
+    </header>
+
+    <main>
+        <!-- Halaman Pembuka -->
+        <div class="card welcome-box" id="start-screen">
+            <svg width="56" height="56" viewBox="0 0 64 64" fill="none" style="margin-bottom: 12px;">
+                <rect x="16" y="16" width="32" height="32" rx="4" fill="#FCE1D6" stroke="#E08E79" stroke-width="2.5"/>
+                <rect x="16" y="16" width="32" height="32" rx="4" transform="rotate(45 32 32)" fill="#D4E9E2" fill-opacity="0.8" stroke="#74A892" stroke-width="2.5"/>
+                <circle cx="32" cy="32" r="6" fill="#FFFFFF" stroke="#8C7AE6" stroke-width="2"/>
+            </svg>
+            <h2>Ahlan wa Sahlan!</h2>
+            <p>Lanjutkan muraja'ah kaidah tajwid dalam <strong>Matan Al-Muqaddimah</strong> karya Imam Ibnul Jazariy rahimahullah. Terdapat 15 soal pilihan ganda untuk 3 bab lanjutan berikut:</p>
+
+            <div class="bab-grid">
+                <div class="bab-item">
+                    <span>Bab 7 (5 Soal)</span>
+                    <strong>Dhad & Zha</strong>
+                </div>
+                <div class="bab-item">
+                    <span>Bab 8 (5 Soal)</span>
+                    <strong>Nun & Mim Bertasydid</strong>
+                </div>
+                <div class="bab-item">
+                    <span>Bab 9 (5 Soal)</span>
+                    <strong>Mim & Nun Sukun</strong>
+                </div>
+            </div>
+
+            <button class="btn" onclick="startQuiz()">Mulai Latihan</button>
+        </div>
+
+        <!-- Halaman Kuis -->
+        <div class="card" id="quiz-screen" style="display: none;">
+            <div class="quiz-header">
+                <span class="badge-bab" id="bab-badge">Bab 7: Dhad & Zha</span>
+                <span class="progress-text" id="progress-text">Soal 1 dari 15</span>
+            </div>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+
+            <div class="question-text" id="question-text"></div>
+
+            <div class="options-list" id="options-list"></div>
+
+            <div class="explanation-box" id="explanation-box">
+                <h4>✦ Pembahasan:</h4>
+                <p id="explanation-text"></p>
+            </div>
+
+            <div class="next-btn-container" id="next-btn-container">
+                <button class="btn" id="next-btn" onclick="nextQuestion()">Soal Berikutnya →</button>
+            </div>
+        </div>
+
+        <!-- Halaman Hasil Akhir -->
+        <div class="card result-box" id="result-screen">
+            <div class="score-circle">
+                <span id="final-score">0</span>
+                <small>Nilai Akhir</small>
+            </div>
+            <div class="result-message" id="result-message">MasyaAllah, Barakallahu Fiik!</div>
+            <p class="result-detail" id="result-detail">Anda menjawab benar 0 dari 15 soal.</p>
+            <button class="btn" onclick="restartQuiz()">Ulangi Latihan</button>
+        </div>
+    </main>
+
+    <footer>
+        Tahsin Ummahat Bunyu
+    </footer>
+
+    <script>
+        const quizData = [
+            // BAB 7: DHAD & ZHA (5 Soal)
+            {
+                bab: "Bab 7: Dhad & Zha",
+                question: "Mengapa Imam Ibnul Jazariy memberikan perhatian khusus pada perbedaan huruf Dhad (<span class='arab'>ض</span>) dan Zha (<span class='arab'>ظ</span>) dalam satu bab tersendiri?",
+                options: [
+                    "Karena keduanya keluar dari makhraj yang sama persis",
+                    "Karena kemiripan sifat (Jahr, Rakhawah, Isti'la, Ithbaq) sehingga sering tertukar saat diucapkan",
+                    "Karena huruf Zha tidak terdapat dalam surah-surah Makkiyah",
+                    "Karena huruf Dhad selalu dibaca tipis sedangkan Zha tebal"
+                ],
+                correct: 1,
+                explanation: "Imam Ibnul Jazariy menjelaskan: 'Wadh-dhada bistithalatin wa makhraji, mayyiz minazh-zha-i...' — Keduanya berbagi banyak sifat kuat, sehingga pembeda utamanya adalah sifat Istithalah dan makhraj masing-masing."
+            },
+            {
+                bab: "Bab 7: Dhad & Zha",
+                question: "Apa langkah utama yang diperintahkan dalam matan untuk membedakan pengucapan huruf Dhad (<span class='arab'>ض</span>) dari huruf Zha (<span class='arab'>ظ</span>)?",
+                options: [
+                    "Memantulkan suara Dhad dengan Qalqalah",
+                    "Memanjangkan suara Dhad pada makhraj tepi lidah (Istithalah) serta menjaga ketepatan makhrajnya",
+                    "Menambahkan bunyi dengung dari rongga hidung",
+                    "Menempelkan ujung lidah ke ujung gigi seri atas saat membaca Dhad"
+                ],
+                correct: 1,
+                explanation: "Bunyi matannya: 'Wadh-dhada bistithalatin wa makhraji, mayyiz minazh-zha-i' — Bedakanlah huruf Dhad dari Zha dengan sifat Istithalah (memanjangnya suara di tepi lidah) dan tempat keluarnya."
+            },
+            {
+                bab: "Bab 7: Dhad & Zha",
+                question: "Ketika huruf Dhad (<span class='arab'>ض</span>) bertemu dengan huruf Tha (<span class='arab'>ط</span>) atau Ta (<span class='arab'>ت</span>), seperti pada lafaz <span class='arab'>أَفَضْتُمْ</span> atau <span class='arab'>فَمَنِ اضْطُرَّ</span>, peringatan apa yang diberikan Imam Ibnul Jazariy?",
+                options: [
+                    "Mengidghamkan Dhad ke dalam huruf setelahnya secara sempurna",
+                    "Menjelaskan (Bayan) sifat Dhad dengan jelas agar tidak melebur atau berubah bunyi",
+                    "Membaca Dhad dengan harakat sukun yang dipantulkan",
+                    "Menipiskan bunyi huruf Tha dan Ta setelahnya"
+                ],
+                correct: 1,
+                explanation: "Dalam matan disebutkan: 'Wa bayyinidh-dhada idza ma sakanat, fi nahwi afadhtum wa manidh-thurra' — Jelaskanlah pengucapan Dhad sukun agar sifat Istithalah dan Ithbaq-nya tidak hilang saat bertemu huruf lain."
+            },
+            {
+                bab: "Bab 7: Dhad & Zha",
+                question: "Dalam kaidah Al-Jazariyyah, kata <span class='arab'>الضَّلَالُ</span> (kesesatan) menggunakan huruf Dhad, sedangkan kata <span class='arab'>الظِّلُّ</span> (naungan) menggunakan huruf...",
+                options: [
+                    "Zha (<span class='arab'>ظ</span>)",
+                    "Dhad (<span class='arab'>ض</span>)",
+                    "Dzal (<span class='arab'>ذ</span>)",
+                    "Zay (<span class='arab'>ز</span>)"
+                ],
+                correct: 0,
+                explanation: "Imam Ibnul Jazariy merinci kosakata Al-Qur'an yang menggunakan Zha (<span class='arab'>ظ</span>), di antaranya dalam bait: 'Fi azh-zhanni wal-azh-zhilli...' (pada kata azh-zhann dan azh-zhill)."
+            },
+            {
+                bab: "Bab 7: Dhad & Zha",
+                question: "Jika dua huruf Zha (<span class='arab'>ظ</span>) bertemu dalam satu kalimat atau dua kata yang berurutan (seperti pada lafaz <span class='arab'>يَعِظُكُمْ</span> atau pertemuan dua Zha), bagaimanakah cara membacanya?",
+                options: [
+                    "Cukup dibaca satu huruf saja tanpa tasydid",
+                    "Wajib memperjelas pengucapannya (Izhar/Bayan) agar tidak terdengar lemah atau tertukar",
+                    "Diubah menjadi huruf Dhad pada huruf yang kedua",
+                    "Dibaca dengan Ikhfa disertai dengung"
+                ],
+                correct: 1,
+                explanation: "Dalam matan disebutkan: 'Wa in talāqayā al-bayānu lāzim, anqadha zhahraka ya'adhzhuzh-zhālim' — Jika keduanya bertemu atau berdekatan, wajib memperjelas makhraj dan sifatnya."
+            },
+
+            // BAB 8: NUN & MIM BERTASYDID (5 Soal)
+            {
+                bab: "Bab 8: Nun & Mim Bertasydid",
+                question: "Bagaimanakah hukum membaca huruf Nun bertasydid (<span class='arab'>نّ</span>) dan Mim bertasydid (<span class='arab'>مّ</span>) menurut Matan Al-Muqaddimah?",
+                options: [
+                    "Dibaca cepat tanpa menahan suara",
+                    "Wajib menampakkan ghunnah (dengung) dengan kadar yang sempurna",
+                    "Hanya didengungkan apabila berada di akhir ayat saja",
+                    "Dibaca samar tanpa menyentuhkan makhraj"
+                ],
+                correct: 1,
+                explanation: "Imam Ibnul Jazariy menyebutkan: 'Wa azhhiril ghunnata min nunin wa min, mimin idza ma syuddida' — Tampakkanlah ghunnah dari huruf Nun dan Mim apabila keduanya bertasydid."
+            },
+            {
+                bab: "Bab 8: Nun & Mim Bertasydid",
+                question: "Dari manakah suara ghunnah (dengung) pada huruf Nun dan Mim bertasydid keluar?",
+                options: [
+                    "Al-Jauf (Rongga mulut)",
+                    "Al-Halq (Tenggorokan)",
+                    "Al-Khaisyum (Pangkal rongga hidung)",
+                    "Asy-Syafatain (Dua bibir)"
+                ],
+                correct: 2,
+                explanation: "Sebagaimana telah dijelaskan pada Bab Makharijul Huruf, 'Wa ghunnatun makhrajuha al-khaisyum' — Tempat keluarnya suara dengung adalah rongga pangkal hidung."
+            },
+            {
+                bab: "Bab 8: Nun & Mim Bertasydid",
+                question: "Manakah di bawah ini yang merupakan contoh bacaan Ghunnah Musyaddadah pada huruf Mim?",
+                options: [
+                    "<span class='arab'>إِنَّا أَعْطَيْنَاكَ</span>",
+                    "<span class='arab'>عَمَّ يَتَسَاءَلُونَ</span>",
+                    "<span class='arab'>مِنْ بَعْدِ</span>",
+                    "<span class='arab'>لَهُمْ مَا يَشَاءُونَ</span> (Idgham Mimi)"
+                ],
+                correct: 1,
+                explanation: "Lafaz <span class='arab'>عَمَّ</span> mengandung huruf Mim bertasydid asli di dalam satu kata, yang wajib dibaca dengan ghunnah sempurna (akmal ma takun)."
+            },
+            {
+                bab: "Bab 8: Nun & Mim Bertasydid",
+                question: "Pada tingkatan ghunnah, posisi Nun dan Mim yang bertasydid berada pada tingkatan...",
+                options: [
+                    "Paling sempurna/paling panjang kadar dengungnya (Akmal ma takun)",
+                    "Tingkatan sedang seperti pada Ikhfa",
+                    "Tingkatan paling pendek seperti saat berharakat fathah",
+                    "Tidak memiliki kadar dengung sama sekali"
+                ],
+                correct: 0,
+                explanation: "Para ulama tajwid menjelaskan bahwa Nun dan Mim yang bertasydid (serta Idgham Bighunnah) memiliki tingkatan ghunnah paling sempurna (Akmal)."
+            },
+            {
+                bab: "Bab 8: Nun & Mim Bertasydid",
+                question: "Saat mengucapkan lafaz <span class='arab'>مِنَ الْجِنَّةِ وَالنَّاسِ</span>, pada huruf manakah ghunnah musyaddadah wajib ditampakkan?",
+                options: [
+                    "Pada huruf Jim dan Sin",
+                    "Pada kedua huruf Nun yang bertasydid (<span class='arab'>نّ</span>)",
+                    "Pada huruf Lam sukun",
+                    "Pada huruf Wawu berharakat"
+                ],
+                correct: 1,
+                explanation: "Baik pada kata <span class='arab'>الْجِنَّةِ</span> maupun <span class='arab'>النَّاسِ</span> terdapat Nun bertasydid yang wajib ditahan dengan dengung yang jelas dari Al-Khaisyum."
+            },
+
+            // BAB 9: HUKUM MIM SUKUN & NUN SUKUN/TANWIN (5 Soal)
+            {
+                bab: "Bab 9: Mim & Nun Sukun",
+                question: "Apabila Mim sukun (<span class='arab'>مْ</span>) bertemu dengan huruf Ba (<span class='arab'>ب</span>), hukum bacaan apakah yang berlaku menurut Matan Al-Muqaddimah?",
+                options: [
+                    "Izhar Syafawi",
+                    "Ikhfa Syafawi disertai ghunnah",
+                    "Idgham Mutamatsilain",
+                    "Iqlab"
+                ],
+                correct: 1,
+                explanation: "Imam Ibnul Jazariy menyebutkan: 'Wa akhfiyannal mima in taskun bighunnah, lada ba-in 'alal mukhtari min ahlil ada' — Samarkanlah Mim sukun disertai ghunnah ketika bertemu huruf Ba."
+            },
+            {
+                bab: "Bab 9: Mim & Nun Sukun",
+                question: "Huruf apakah yang paling diperingatkan oleh Imam Ibnul Jazariy agar Mim sukun tidak disamarkan (harus dibaca Izhar Syafawi dengan sangat jelas) ketika bertemu dengannya?",
+                options: [
+                    "Huruf Wawu (<span class='arab'>و</span>) dan Fa (<span class='arab'>ف</span>)",
+                    "Huruf Ba (<span class='arab'>ب</span>) dan Mim (<span class='arab'>م</span>)",
+                    "Huruf Nun (<span class='arab'>ن</span>) dan Lam (<span class='arab'>ل</span>)",
+                    "Huruf Qaf (<span class='arab'>ق</span>) dan Kaf (<span class='arab'>ك</span>)"
+                ],
+                correct: 0,
+                explanation: "Bunyi matannya: 'Wahdzar lada wawin wa fa an takhtafi, liqurbiha wal-ittihadi fa'rifi' — Waspadalah agar Mim sukun tidak samar saat bertemu Wawu (karena satu makhraj di bibir) dan Fa (karena makhrajnya sangat berdekatan)."
+            },
+            {
+                bab: "Bab 9: Mim & Nun Sukun",
+                question: "Berapakah pembagian hukum Nun sukun (<span class='arab'>نْ</span>) dan Tanwin menurut penjelasan ringkas Imam Ibnul Jazariy dalam bait matannya?",
+                options: [
+                    "3 hukum",
+                    "4 hukum (Izhar, Idgham, Iqlab, Ikhfa)",
+                    "5 hukum",
+                    "6 hukum"
+                ],
+                correct: 1,
+                explanation: "Dalam matan disebutkan: 'Wa hukmu tanwinin wa nunin yulfa: izh-harun idghamun wa qalbun ikhfa' — Hukum tanwin dan nun sukun terbagi empat: Izhar, Idgham, Qalb (Iqlab), dan Ikhfa."
+            },
+            {
+                bab: "Bab 9: Mim & Nun Sukun",
+                question: "Ketika Nun sukun atau Tanwin bertemu dengan huruf Lam (<span class='arab'>ل</span>) dan Ra (<span class='arab'>ر</span>), bagaimanakah cara mengidghamkannya menurut matan?",
+                options: [
+                    "Idgham disertai ghunnah (dengung) panjang",
+                    "Idgham tanpa ghunnah (Bighairi ghunnah)",
+                    "Dibaca Izhar dengan jelas",
+                    "Diubah menjadi huruf Mim"
+                ],
+                correct: 1,
+                explanation: "Bunyi matannya: 'Fa'inda harfil halqi azh-hir waddaghim, fil-lami war-ra la bighunnatin lazim' — Idghamkanlah pada huruf Lam dan Ra tanpa disertai ghunnah."
+            },
+            {
+                bab: "Bab 9: Mim & Nun Sukun",
+                question: "Pada bacaan Idgham Bighunnah (Nun sukun bertemu <span class='arab'>ي، ن، م، و</span>), dalam kondisi apakah Nun sukun tetap harus dibaca Izhar (tidak diidghamkan)?",
+                options: [
+                    "Apabila terjadi di akhir ayat",
+                    "Apabila Nun sukun dan huruf idgham berkumpul dalam satu kata (seperti <span class='arab'>الدُّنْيَا</span> dan <span class='arab'>صِنْوَانٌ</span>)",
+                    "Apabila huruf sebelumnya berharakat kasrah",
+                    "Apabila dibaca dengan tempo cepat (Hadr)"
+                ],
+                correct: 1,
+                explanation: "Imam Ibnul Jazariy menyebutkan pengecualiannya: 'Illa bikilmatin kadunya 'anwanu' — Kecuali jika berkumpul dalam satu kata (Izhar Muthlaq) seperti kata Ad-Dunya, Shinwan, Qinwan, dan Bunyan."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        const startScreen = document.getElementById("start-screen");
+        const quizScreen = document.getElementById("quiz-screen");
+        const resultScreen = document.getElementById("result-screen");
+
+        const babBadge = document.getElementById("bab-badge");
+        const progressText = document.getElementById("progress-text");
+        const progressBar = document.getElementById("progress-bar");
+        const questionText = document.getElementById("question-text");
+        const optionsList = document.getElementById("options-list");
+        const explanationBox = document.getElementById("explanation-box");
+        const explanationText = document.getElementById("explanation-text");
+        const nextBtnContainer = document.getElementById("next-btn-container");
+        const nextBtn = document.getElementById("next-btn");
+
+        function startQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            startScreen.style.display = "none";
+            resultScreen.style.display = "none";
+            quizScreen.style.display = "block";
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = quizData[currentQuestion];
+
+            babBadge.textContent = q.bab;
+            progressText.textContent = `Soal ${currentQuestion + 1} dari ${quizData.length}`;
+            progressBar.style.width = `${((currentQuestion) / quizData.length) * 100}%`;
+
+            questionText.innerHTML = q.question;
+            optionsList.innerHTML = "";
+            explanationBox.style.display = "none";
+            nextBtnContainer.style.display = "none";
+
+            const letters = ["A", "B", "C", "D"];
+
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerHTML = `<span class="option-letter">${letters[index]}</span><span>${opt}</span>`;
+                btn.onclick = () => selectAnswer(index, btn);
+                optionsList.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selectedIndex, selectedBtn) {
+            const q = quizData[currentQuestion];
+            const allButtons = optionsList.querySelectorAll(".option-btn");
+
+            allButtons.forEach(btn => btn.disabled = true);
+
+            if (selectedIndex === q.correct) {
+                selectedBtn.classList.add("correct");
+                score++;
+            } else {
+                selectedBtn.classList.add("wrong");
+                allButtons[q.correct].classList.add("correct");
+            }
+
+            explanationText.innerHTML = q.explanation;
+            explanationBox.style.display = "block";
+
+            if (currentQuestion === quizData.length - 1) {
+                nextBtn.innerHTML = "Lihat Hasil Akhir →";
+            } else {
+                nextBtn.innerHTML = "Soal Berikutnya →";
+            }
+            nextBtnContainer.style.display = "block";
+            progressBar.style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            quizScreen.style.display = "none";
+            resultScreen.style.display = "block";
+
+            const finalPercentage = Math.round((score / quizData.length) * 100);
+            document.getElementById("final-score").textContent = finalPercentage;
+            document.getElementById("result-detail").textContent = `Anda menjawab benar ${score} dari ${quizData.length} soal.`;
+
+            const msgEl = document.getElementById("result-message");
+            if (finalPercentage === 100) {
+                msgEl.textContent = "Mumtaz! Pemahaman Anda Sangat Sempurna!";
+            } else if (finalPercentage >= 80) {
+                msgEl.textContent = "MasyaAllah, Hasil Sangat Baik!";
+            } else if (finalPercentage >= 60) {
+                msgEl.textContent = "Cukup Baik, Terus Semangat Muraja'ah!";
+            } else {
+                msgEl.textContent = "Tetap Semangat Belajar, Mari Ulangi Kembali!";
+            }
+        }
+
+        function restartQuiz() {
+            startQuiz();
+        }
+    </script>
+</body>
+</html>

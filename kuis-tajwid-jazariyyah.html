@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tajwid - Matan Al-Muqaddimah Al-Jazariyyah</title>
+    <style>
+        :root {
+            --bg-cream: #FDF8F5;
+            --card-white: #FFFFFF;
+            --pastel-mint: #D4E9E2;
+            --pastel-mint-dark: #74A892;
+            --pastel-peach: #FCE1D6;
+            --pastel-peach-dark: #E08E79;
+            --pastel-lavender: #E6E0F8;
+            --pastel-lavender-dark: #8C7AE6;
+            --text-dark: #4A4A4A;
+            --text-muted: #7A7A7A;
+            --correct-bg: #DDF3E4;
+            --correct-border: #68B984;
+            --wrong-bg: #FADBD8;
+            --wrong-border: #E74C3C;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-cream);
+            background-image: radial-gradient(var(--pastel-mint) 1.5px, transparent 1.5px), radial-gradient(var(--pastel-peach) 1.5px, var(--bg-cream) 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            background: linear-gradient(135deg, var(--pastel-mint), var(--pastel-lavender));
+            padding: 20px 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-bottom: 3px solid #FFF;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #3D5A58;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            color: #5C7674;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .ornament {
+            display: inline-block;
+            vertical-align: middle;
+            margin: 0 8px;
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 720px;
+            padding: 25px 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card {
+            background: var(--card-white);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(116, 168, 146, 0.12);
+            border: 2px solid var(--pastel-mint);
+            transition: all 0.3s ease;
+        }
+
+        .welcome-box {
+            text-align: center;
+        }
+
+        .welcome-box h2 {
+            color: #3D5A58;
+            margin-bottom: 12px;
+            font-size: 1.5rem;
+        }
+
+        .welcome-box p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .bab-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        @media (min-width: 600px) {
+            .bab-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .bab-item {
+            background: var(--bg-cream);
+            border: 2px dashed var(--pastel-peach-dark);
+            border-radius: 16px;
+            padding: 15px 10px;
+            text-align: center;
+        }
+
+        .bab-item span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--pastel-peach-dark);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .bab-item strong {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--pastel-mint-dark), #5D937D);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 5px 15px rgba(116, 168, 146, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(116, 168, 146, 0.4);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .badge-bab {
+            background-color: var(--pastel-lavender);
+            color: #5343A8;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 10px;
+            background-color: #EFEFEF;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--pastel-mint-dark), var(--pastel-lavender-dark));
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #2F3E3D;
+        }
+
+        .arab {
+            font-family: 'Traditional Arabic', 'Amiri', serif;
+            font-size: 1.6rem;
+            color: #2B5B4E;
+            padding: 0 4px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background-color: var(--bg-cream);
+            border: 2px solid #EAE2DC;
+            border-radius: 14px;
+            padding: 14px 18px;
+            text-align: left;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background-color: var(--pastel-peach);
+            border-color: var(--pastel-peach-dark);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-letter {
+            background: #FFF;
+            border: 1.5px solid #D5CCC5;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .option-btn.correct {
+            background-color: var(--correct-bg);
+            border-color: var(--correct-border);
+            color: #1E5631;
+        }
+
+        .option-btn.correct .option-letter {
+            background-color: var(--correct-border);
+            color: white;
+            border-color: var(--correct-border);
+        }
+
+        .option-btn.wrong {
+            background-color: var(--wrong-bg);
+            border-color: var(--wrong-border);
+            color: #78281F;
+        }
+
+        .option-btn.wrong .option-letter {
+            background-color: var(--wrong-border);
+            color: white;
+            border-color: var(--wrong-border);
+        }
+
+        .explanation-box {
+            margin-top: 20px;
+            background-color: #F4F9F7;
+            border-left: 5px solid var(--pastel-mint-dark);
+            border-radius: 12px;
+            padding: 16px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .explanation-box h4 {
+            color: #3D5A58;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        .explanation-box p {
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: #4A5D5B;
+        }
+
+        .next-btn-container {
+            margin-top: 20px;
+            text-align: right;
+            display: none;
+        }
+
+        .result-box {
+            text-align: center;
+            display: none;
+        }
+
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--pastel-mint), var(--pastel-peach));
+            border: 5px solid #FFF;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .score-circle span {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #3D5A58;
+        }
+
+        .score-circle small {
+            font-size: 0.85rem;
+            color: #5C7674;
+            font-weight: 700;
+        }
+
+        .result-message {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #3D5A58;
+            margin-bottom: 10px;
+        }
+
+        .result-detail {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            width: 100%;
+            text-align: center;
+            padding: 16px;
+            background-color: rgba(255, 255, 255, 0.75);
+            border-top: 2px solid var(--pastel-peach);
+            font-weight: 700;
+            color: #5C7674;
+            font-size: 0.95rem;
+            margin-top: auto;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>
+            <svg class="ornament" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3D5A58" stroke-width="2">
+                <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"></polygon>
+            </svg>
+            Tajwid
+            <svg class="ornament" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3D5A58" stroke-width="2">
+                <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"></polygon>
+            </svg>
+        </h1>
+        <p>Latihan Soal Matan Al-Muqaddimah Al-Jazariyyah</p>
+    </header>
+
+    <main>
+        <!-- Halaman Pembuka -->
+        <div class="card welcome-box" id="start-screen">
+            <svg width="56" height="56" viewBox="0 0 64 64" fill="none" style="margin-bottom: 12px;">
+                <rect x="16" y="16" width="32" height="32" rx="4" fill="#FCE1D6" stroke="#E08E79" stroke-width="2.5"/>
+                <rect x="16" y="16" width="32" height="32" rx="4" transform="rotate(45 32 32)" fill="#D4E9E2" fill-opacity="0.8" stroke="#74A892" stroke-width="2.5"/>
+                <circle cx="32" cy="32" r="6" fill="#FFFFFF" stroke="#8C7AE6" stroke-width="2"/>
+            </svg>
+            <h2>Ahlan wa Sahlan!</h2>
+            <p>Uji pemahaman tajwid berdasarkan urutan bab dalam <strong>Matan Al-Muqaddimah</strong> karya Imam Ibnul Jazariy rahimahullah. Terdapat 15 soal pilihan ganda yang terbagi dalam 3 bab awal:</p>
+
+            <div class="bab-grid">
+                <div class="bab-item">
+                    <span>Bab 1 (5 Soal)</span>
+                    <strong>Makharijul Huruf</strong>
+                </div>
+                <div class="bab-item">
+                    <span>Bab 2 (5 Soal)</span>
+                    <strong>Shifatul Huruf</strong>
+                </div>
+                <div class="bab-item">
+                    <span>Bab 3 (5 Soal)</span>
+                    <strong>Bab Tajwid</strong>
+                </div>
+            </div>
+
+            <button class="btn" onclick="startQuiz()">Mulai Latihan</button>
+        </div>
+
+        <!-- Halaman Kuis -->
+        <div class="card" id="quiz-screen" style="display: none;">
+            <div class="quiz-header">
+                <span class="badge-bab" id="bab-badge">Bab 1: Makharijul Huruf</span>
+                <span class="progress-text" id="progress-text">Soal 1 dari 15</span>
+            </div>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+
+            <div class="question-text" id="question-text"></div>
+
+            <div class="options-list" id="options-list"></div>
+
+            <div class="explanation-box" id="explanation-box">
+                <h4>✦ Pembahasan:</h4>
+                <p id="explanation-text"></p>
+            </div>
+
+            <div class="next-btn-container" id="next-btn-container">
+                <button class="btn" id="next-btn" onclick="nextQuestion()">Soal Berikutnya →</button>
+            </div>
+        </div>
+
+        <!-- Halaman Hasil Akhir -->
+        <div class="card result-box" id="result-screen">
+            <div class="score-circle">
+                <span id="final-score">0</span>
+                <small>Nilai Akhir</small>
+            </div>
+            <div class="result-message" id="result-message">MasyaAllah, Barakallahu Fiik!</div>
+            <p class="result-detail" id="result-detail">Anda menjawab benar 0 dari 15 soal.</p>
+            <button class="btn" onclick="restartQuiz()">Ulangi Latihan</button>
+        </div>
+    </main>
+
+    <footer>
+        Tahsin Ummahat Bunyu
+    </footer>
+
+    <script>
+        const quizData = [
+            // BAB 1: MAKHARIJUL HURUF (5 Soal)
+            {
+                bab: "Bab 1: Makharijul Huruf",
+                question: "Berapakah jumlah makhraj huruf hijaiyah menurut pendapat yang terpilih (mukhtar) sebagaimana disebutkan Imam Ibnul Jazariy dalam Matan Al-Muqaddimah?",
+                options: [
+                    "14 makhraj",
+                    "16 makhraj",
+                    "17 makhraj",
+                    "29 makhraj"
+                ],
+                correct: 2,
+                explanation: "Imam Ibnul Jazariy menyebutkan: 'Makharijul hurufi sab'ata 'asyar (17 makhraj), 'alal ladzi yakhtaruhu manikhtabar' (menurut pendapat yang dipilih oleh para ulama ahli qira'at)."
+            },
+            {
+                bab: "Bab 1: Makharijul Huruf",
+                question: "Huruf-huruf mad (<span class='arab'>ا ، و ، ي</span> sukun yang didahului harakat yang sesuai) keluar dari makhraj...",
+                options: [
+                    "Al-Halq (Tenggorokan)",
+                    "Al-Jauf (Rongga mulut dan tenggorokan)",
+                    "Al-Lisan (Lidah)",
+                    "Asy-Syafatain (Dua bibir)"
+                ],
+                correct: 1,
+                explanation: "Al-Jauf adalah rongga tenggorokan hingga rongga mulut, merupakan tempat keluarnya tiga huruf mad yang berhenti seiring berhentinya udara/suara."
+            },
+            {
+                bab: "Bab 1: Makharijul Huruf",
+                question: "Manakah pasangan huruf yang keluar dari tengah tenggorokan (Wasathul Halq)?",
+                options: [
+                    "<span class='arab'>ء</span> dan <span class='arab'>هـ</span>",
+                    "<span class='arab'>ع</span> dan <span class='arab'>ح</span>",
+                    "<span class='arab'>غ</span> dan <span class='arab'>خ</span>",
+                    "<span class='arab'>ق</span> dan <span class='arab'>ك</span>"
+                ],
+                correct: 1,
+                explanation: "Dalam matan disebutkan: 'Wa liwasathihi fa'ainun ha-u' — Pada bagian tengah tenggorokan keluar huruf 'Ain (<span class='arab'>ع</span>) dan Ha (<span class='arab'>ح</span>)."
+            },
+            {
+                bab: "Bab 1: Makharijul Huruf",
+                question: "Huruf Dhad (<span class='arab'>ض</span>) memiliki makhraj yang khas, yaitu keluar dari...",
+                options: [
+                    "Ujung lidah bertemu pangkal gigi seri atas",
+                    "Tengah lidah bertemu langit-langit atas",
+                    "Salah satu tepi lidah (atau keduanya) bertemu gigi geraham atas",
+                    "Pangkal lidah bertemu langit-langit lunak"
+                ],
+                correct: 2,
+                explanation: "Imam Ibnul Jazariy menjelaskan: 'Wadh-dhadu min hafatihi idz waliya, al-adhrasa min aisara au yumnaha' (Dhad dari tepi lidah bertemu gigi geraham atas bagian kiri atau kanan)."
+            },
+            {
+                bab: "Bab 1: Makharijul Huruf",
+                question: "Dari bagian ujung tenggorokan yang paling dekat dengan mulut (Adnal Halq), keluar dua huruf yaitu...",
+                options: [
+                    "<span class='arab'>غ</span> dan <span class='arab'>خ</span>",
+                    "<span class='arab'>ع</span> dan <span class='arab'>ح</span>",
+                    "<span class='arab'>ج</span> dan <span class='arab'>ش</span>",
+                    "<span class='arab'>ف</span> dan <span class='arab'>ب</span>"
+                ],
+                correct: 0,
+                explanation: "Bunyi matannya adalah: 'Adnahu ghainun kha-uha' — Bagian tenggorokan yang paling dekat ke mulut adalah tempat keluarnya huruf Ghain (<span class='arab'>غ</span>) dan Kha (<span class='arab'>خ</span>)."
+            },
+
+            // BAB 2: SHIFATUL HURUF (5 Soal)
+            {
+                bab: "Bab 2: Shifatul Huruf",
+                question: "Sifat yang memiliki ciri mengalirnya nafas/udara saat huruf diucapkan disebut sifat...",
+                options: [
+                    "Jahr",
+                    "Hams",
+                    "Syiddah",
+                    "Rakhawah"
+                ],
+                correct: 1,
+                explanation: "Hams adalah mengalirnya nafas ketika mengucapkan huruf karena lemahnya sandaran pada makhraj. Hurufnya terkumpul dalam kalimat: <span class='arab'>فَحَثَّهُ شَخْصٌ سَكَتْ</span>."
+            },
+            {
+                bab: "Bab 2: Shifatul Huruf",
+                question: "Huruf-huruf yang memiliki sifat Syiddah (tertahannya suara secara sempurna) terkumpul dalam ungkapan...",
+                options: [
+                    "<span class='arab'>خُصَّ ضَغْطٍ قِظْ</span>",
+                    "<span class='arab'>لِنْ عُمَرْ</span>",
+                    "<span class='arab'>أَجِدْ قَطٍ بَكَتْ</span>",
+                    "<span class='arab'>قُطْبُ جَدٍّ</span>"
+                ],
+                correct: 2,
+                explanation: "Dalam matan disebutkan: 'Syadiduha lafzhu ajid qathin bakat' — Huruf-huruf Syiddah berjumlah 8 yang tergabung dalam lafaz <span class='arab'>أَجِدْ قَطٍ بَكَتْ</span>."
+            },
+            {
+                bab: "Bab 2: Shifatul Huruf",
+                question: "Manakah di bawah ini yang termasuk kelompok huruf Isti'la (terangkatnya pangkal lidah ke langit-langit atas)?",
+                options: [
+                    "<span class='arab'>خ ، ص ، ض ، غ ، ط ، ق ، ظ</span>",
+                    "<span class='arab'>ف ، ح ، ث ، هـ ، ش ، خ ، ص</span>",
+                    "<span class='arab'>ص ، ض ، ط ، ظ</span>",
+                    "<span class='arab'>ل ، ن ، ع ، م ، ر</span>"
+                ],
+                correct: 0,
+                explanation: "Huruf Isti'la ada 7 yang dirangkum dalam matan dengan kalimat <span class='arab'>خُصَّ ضَغْطٍ قِظْ</span> (Kha, Shad, Dhad, Ghain, Tha, Qaf, Zha)."
+            },
+            {
+                bab: "Bab 2: Shifatul Huruf",
+                question: "Sifat Ithbaq (menempelnya sebagian besar lidah ke langit-langit atas sehingga suara terkumpul kuat) hanya dimiliki oleh 4 huruf, yaitu...",
+                options: [
+                    "<span class='arab'>ق ، ط ، ب ، ج</span>",
+                    "<span class='arab'>ص ، ض ، ط ، ظ</span>",
+                    "<span class='arab'>ز ، س ، ص</span>",
+                    "<span class='arab'>ث ، ذ ، ظ</span>"
+                ],
+                correct: 1,
+                explanation: "Imam Ibnul Jazariy menyatakan: 'Wa shadun dhadun tha-un zha-un muthbaqah' — Empat huruf ini merupakan huruf Isti'la yang paling tebal pengucapannya."
+            },
+            {
+                bab: "Bab 2: Shifatul Huruf",
+                question: "Di antara sifat yang tidak memiliki lawan adalah Tafasysyi (menyebarnya angin di dalam mulut). Huruf apakah yang memiliki sifat ini?",
+                options: [
+                    "<span class='arab'>ض</span> (Dhad)",
+                    "<span class='arab'>ر</span> (Ra)",
+                    "<span class='arab'>ش</span> (Syin)",
+                    "<span class='arab'>ص</span> (Shad)"
+                ],
+                correct: 2,
+                explanation: "Dalam matan disebutkan: 'Wa lit-tafasysyisy-syinu' — Sifat Tafasysyi hanya dimiliki oleh satu huruf saja, yakni huruf Syin (<span class='arab'>ش</span>)."
+            },
+
+            // BAB 3: BAB TAJWID (5 Soal)
+            {
+                bab: "Bab 3: Bab Tajwid",
+                question: "Bagaimana hukum mengamalkan ilmu tajwid saat membaca Al-Qur'an menurut Imam Ibnul Jazariy dalam Matan Al-Muqaddimah?",
+                options: [
+                    "Sunnah muakkadah bagi para penghafal saja",
+                    "Wajib secara mutlak (lazim) dan berdosa jika sengaja meninggalkannya hingga merusak makna/bacaan",
+                    "Mubah (boleh dipakai atau tidak)",
+                    "Fardhu kifayah bagi kaum muslimin"
+                ],
+                correct: 1,
+                explanation: "Imam Ibnul Jazariy menegaskan: 'Wal akhdzu bit-tajwidi hatmun lazim, man lam yujawwidil Qur'ana atsim' (Membaca dengan tajwid adalah keharusan yang pasti)."
+            },
+            {
+                bab: "Bab 3: Bab Tajwid",
+                question: "Mengapa membaca Al-Qur'an wajib menggunakan kaidah tajwid menurut penjelasan bait matan selanjutnya?",
+                options: [
+                    "Karena Al-Qur'an diturunkan oleh Allah dengan tajwid dan demikian pula sampai kepada kita",
+                    "Agar suara terdengar lebih merdu dan berirama",
+                    "Karena bahasa Arab sangat sulit dipahami tanpa tajwid",
+                    "Untuk membedakan antara ayat Makkiyah dan Madaniyah"
+                ],
+                correct: 0,
+                explanation: "Bait matannya berbunyi: 'Li-annahu bihil ilahu anzala, wa hakadza minhu ilaina washala' (Karena demikianlah Allah menurunkannya, dan demikian pula ia sampai kepada kita)."
+            },
+            {
+                bab: "Bab 3: Bab Tajwid",
+                question: "Selain menjadi hiasan bacaan (hilyatut tilawah), tajwid juga disebut oleh Imam Ibnul Jazariy sebagai...",
+                options: [
+                    "Zinatul ada' wal qira'ah (perhiasan penyampaian dan bacaan)",
+                    "Miftahul ulum (kunci segala ilmu)",
+                    "Asasul lughah (dasar tata bahasa Arab)",
+                    "Qawa'idul imla' (kaidah penulisan)"
+                ],
+                correct: 0,
+                explanation: "Dalam bait matan disebutkan: 'Wa huwa aydhan hilyatut tilawah, wa zinatul ada-i wal qira'ah' (Tajwid juga merupakan perhiasan tilawah serta keindahan dalam penyampaian dan bacaan)."
+            },
+            {
+                bab: "Bab 3: Bab Tajwid",
+                question: "Menurut definisi dalam Bab Tajwid di Matan Al-Jazariyyah, inti dari praktik tajwid adalah memberikan setiap huruf...",
+                options: [
+                    "Lagu dan maqamat yang bervariasi",
+                    "Haq (sifat asli yang melekat) dan Mustahaq-nya (hukum yang timbul dari sifat tersebut)",
+                    "Panjang harakat minimal 4 ketukan pada semua huruf",
+                    "Wakaf pada setiap akhir ayat"
+                ],
+                correct: 1,
+                explanation: "Bunyi matannya: 'Wa huwa i'tha-ul hurufi haqqaha, min kulli shifatin wa mustahaqqaha' (Memberikan huruf haknya berupa sifat aslinya, serta mustahaknya seperti tafkhim/tarqiq)."
+            },
+            {
+                bab: "Bab 3: Bab Tajwid",
+                question: "Apakah kunci utama untuk mencapai kesempurnaan dalam melatih pengucapan tajwid menurut Imam Ibnul Jazariy?",
+                options: [
+                    "Cukup dengan menghafal seluruh bait matan tanpa praktik",
+                    "Tidak ada perbedaan antara orang yang berlatih dan yang tidak, kecuali latihan lisan (riyadhah) secara terus-menerus",
+                    "Membaca Al-Qur'an dengan tempo sangat cepat",
+                    "Hanya mendengarkan rekaman tanpa menyetorkan bacaan"
+                ],
+                correct: 1,
+                explanation: "Imam Ibnul Jazariy menutup bab ini dengan nasihat emas: 'Wa laisa bainahu wa baina tarkihi, illa riyadhatum-ri'in bifakkihi' (Tiada pemisah antara mengamalkan tajwid dan meninggalkannya kecuali latihan seseorang dengan rahangnya)."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        const startScreen = document.getElementById("start-screen");
+        const quizScreen = document.getElementById("quiz-screen");
+        const resultScreen = document.getElementById("result-screen");
+
+        const babBadge = document.getElementById("bab-badge");
+        const progressText = document.getElementById("progress-text");
+        const progressBar = document.getElementById("progress-bar");
+        const questionText = document.getElementById("question-text");
+        const optionsList = document.getElementById("options-list");
+        const explanationBox = document.getElementById("explanation-box");
+        const explanationText = document.getElementById("explanation-text");
+        const nextBtnContainer = document.getElementById("next-btn-container");
+        const nextBtn = document.getElementById("next-btn");
+
+        function startQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            startScreen.style.display = "none";
+            resultScreen.style.display = "none";
+            quizScreen.style.display = "block";
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = quizData[currentQuestion];
+
+            babBadge.textContent = q.bab;
+            progressText.textContent = `Soal ${currentQuestion + 1} dari ${quizData.length}`;
+            progressBar.style.width = `${((currentQuestion) / quizData.length) * 100}%`;
+
+            questionText.innerHTML = q.question;
+            optionsList.innerHTML = "";
+            explanationBox.style.display = "none";
+            nextBtnContainer.style.display = "none";
+
+            const letters = ["A", "B", "C", "D"];
+
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerHTML = `<span class="option-letter">${letters[index]}</span><span>${opt}</span>`;
+                btn.onclick = () => selectAnswer(index, btn);
+                optionsList.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selectedIndex, selectedBtn) {
+            const q = quizData[currentQuestion];
+            const allButtons = optionsList.querySelectorAll(".option-btn");
+
+            allButtons.forEach(btn => btn.disabled = true);
+
+            if (selectedIndex === q.correct) {
+                selectedBtn.classList.add("correct");
+                score++;
+            } else {
+                selectedBtn.classList.add("wrong");
+                allButtons[q.correct].classList.add("correct");
+            }
+
+            explanationText.innerHTML = q.explanation;
+            explanationBox.style.display = "block";
+
+            if (currentQuestion === quizData.length - 1) {
+                nextBtn.innerHTML = "Lihat Hasil Akhir →";
+            } else {
+                nextBtn.innerHTML = "Soal Berikutnya →";
+            }
+            nextBtnContainer.style.display = "block";
+            progressBar.style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            quizScreen.style.display = "none";
+            resultScreen.style.display = "block";
+
+            const finalPercentage = Math.round((score / quizData.length) * 100);
+            document.getElementById("final-score").textContent = finalPercentage;
+            document.getElementById("result-detail").textContent = `Anda menjawab benar ${score} dari ${quizData.length} soal.`;
+
+            const msgEl = document.getElementById("result-message");
+            if (finalPercentage === 100) {
+                msgEl.textContent = "Mumtaz! Pemahaman Anda Sangat Sempurna!";
+            } else if (finalPercentage >= 80) {
+                msgEl.textContent = "MasyaAllah, Hasil Sangat Baik!";
+            } else if (finalPercentage >= 60) {
+                msgEl.textContent = "Cukup Baik, Terus Semangat Muraja'ah!";
+            } else {
+                msgEl.textContent = "Tetap Semangat Belajar, Mari Ulangi Kembali!";
+            }
+        }
+
+        function restartQuiz() {
+            startQuiz();
+        }
+    </script>
+</body>
+</html>

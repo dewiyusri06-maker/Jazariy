@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tajwid Bagian 4 - Matan Al-Muqaddimah Al-Jazariyyah</title>
+    <style>
+        :root {
+            --bg-cream: #FDF8F5;
+            --card-white: #FFFFFF;
+            --pastel-mint: #D4E9E2;
+            --pastel-mint-dark: #74A892;
+            --pastel-peach: #FCE1D6;
+            --pastel-peach-dark: #E08E79;
+            --pastel-lavender: #E6E0F8;
+            --pastel-lavender-dark: #8C7AE6;
+            --text-dark: #4A4A4A;
+            --text-muted: #7A7A7A;
+            --correct-bg: #DDF3E4;
+            --correct-border: #68B984;
+            --wrong-bg: #FADBD8;
+            --wrong-border: #E74C3C;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-cream);
+            background-image: radial-gradient(var(--pastel-peach) 1.5px, transparent 1.5px), radial-gradient(var(--pastel-lavender) 1.5px, var(--bg-cream) 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            background: linear-gradient(135deg, var(--pastel-mint), var(--pastel-peach));
+            padding: 20px 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-bottom: 3px solid #FFF;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #3D5A58;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            color: #5C7674;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .ornament {
+            display: inline-block;
+            vertical-align: middle;
+            margin: 0 8px;
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 720px;
+            padding: 25px 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card {
+            background: var(--card-white);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(224, 142, 121, 0.14);
+            border: 2px solid var(--pastel-peach);
+            transition: all 0.3s ease;
+        }
+
+        .welcome-box {
+            text-align: center;
+        }
+
+        .welcome-box h2 {
+            color: #3D5A58;
+            margin-bottom: 12px;
+            font-size: 1.5rem;
+        }
+
+        .welcome-box p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .bab-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        @media (min-width: 600px) {
+            .bab-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .bab-item {
+            background: var(--bg-cream);
+            border: 2px dashed var(--pastel-mint-dark);
+            border-radius: 16px;
+            padding: 15px 10px;
+            text-align: center;
+        }
+
+        .bab-item span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--pastel-mint-dark);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .bab-item strong {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--pastel-peach-dark), #D1735C);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 5px 15px rgba(224, 142, 121, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(224, 142, 121, 0.45);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .badge-bab {
+            background-color: var(--pastel-mint);
+            color: #2E5A4C;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 10px;
+            background-color: #EFEFEF;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--pastel-mint-dark), var(--pastel-peach-dark));
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #2F3E3D;
+        }
+
+        .arab {
+            font-family: 'Traditional Arabic', 'Amiri', serif;
+            font-size: 1.6rem;
+            color: #2B5B4E;
+            padding: 0 4px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background-color: var(--bg-cream);
+            border: 2px solid #EAE2DC;
+            border-radius: 14px;
+            padding: 14px 18px;
+            text-align: left;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background-color: var(--pastel-lavender);
+            border-color: var(--pastel-lavender-dark);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-letter {
+            background: #FFF;
+            border: 1.5px solid #D5CCC5;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .option-btn.correct {
+            background-color: var(--correct-bg);
+            border-color: var(--correct-border);
+            color: #1E5631;
+        }
+
+        .option-btn.correct .option-letter {
+            background-color: var(--correct-border);
+            color: white;
+            border-color: var(--correct-border);
+        }
+
+        .option-btn.wrong {
+            background-color: var(--wrong-bg);
+            border-color: var(--wrong-border);
+            color: #78281F;
+        }
+
+        .option-btn.wrong .option-letter {
+            background-color: var(--wrong-border);
+            color: white;
+            border-color: var(--wrong-border);
+        }
+
+        .explanation-box {
+            margin-top: 20px;
+            background-color: #FDF5F2;
+            border-left: 5px solid var(--pastel-peach-dark);
+            border-radius: 12px;
+            padding: 16px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .explanation-box h4 {
+            color: #9C4834;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        .explanation-box p {
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: #5A4A46;
+        }
+
+        .next-btn-container {
+            margin-top: 20px;
+            text-align: right;
+            display: none;
+        }
+
+        .result-box {
+            text-align: center;
+            display: none;
+        }
+
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--pastel-mint), var(--pastel-peach));
+            border: 5px solid #FFF;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .score-circle span {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #9C4834;
+        }
+
+        .score-circle small {
+            font-size: 0.85rem;
+            color: #5C7674;
+            font-weight: 700;
+        }
+
+        .result-message {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #3D5A58;
+            margin-bottom: 10px;
+        }
+
+        .result-detail {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            width: 100%;
+            text-align: center;
+            padding: 16px;
+            background-color: rgba(255, 255, 255, 0.75);
+            border-top: 2px solid var(--pastel-peach);
+            font-weight: 700;
+            color: #5C7674;
+            font-size: 0.95rem;
+            margin-top: auto;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>
+            <svg class="ornament" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3D5A58" stroke-width="2">
+                <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"></polygon>
+            </svg>
+            Tajwid
+            <svg class="ornament" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3D5A58" stroke-width="2">
+                <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"></polygon>
+            </svg>
+        </h1>
+        <p>Latihan Soal Matan Al-Muqaddimah Al-Jazariyyah (Bagian 4)</p>
+    </header>
+
+    <main>
+        <!-- Halaman Pembuka -->
+        <div class="card welcome-box" id="start-screen">
+            <svg width="56" height="56" viewBox="0 0 64 64" fill="none" style="margin-bottom: 12px;">
+                <rect x="14" y="14" width="36" height="36" rx="8" fill="#D4E9E2" stroke="#74A892" stroke-width="2.5"/>
+                <polygon points="32 10 38 26 54 32 38 38 32 54 26 38 10 32 26 26 32 10" fill="#E6E0F8" fill-opacity="0.85" stroke="#8C7AE6" stroke-width="2"/>
+                <circle cx="32" cy="32" r="5" fill="#FFFFFF" stroke="#E08E79" stroke-width="2"/>
+            </svg>
+            <h2>Ahlan wa Sahlan!</h2>
+            <p>Uji pemahaman kaidah bacaan panjang, berhenti, dan tata tulis mushaf dalam <strong>Matan Al-Muqaddimah</strong> karya Imam Ibnul Jazariy rahimahullah. Terdapat 15 soal pilihan ganda untuk 3 bab lanjutan:</p>
+
+            <div class="bab-grid">
+                <div class="bab-item">
+                    <span>Bab 10 (5 Soal)</span>
+                    <strong>Mad & Qashr</strong>
+                </div>
+                <div class="bab-item">
+                    <span>Bab 11 (5 Soal)</span>
+                    <strong>Waqaf & Ibtida'</strong>
+                </div>
+                <div class="bab-item">
+                    <span>Bab 12 (5 Soal)</span>
+                    <strong>Maqthu' & Maushul</strong>
+                </div>
+            </div>
+
+            <button class="btn" onclick="startQuiz()">Mulai Latihan</button>
+        </div>
+
+        <!-- Halaman Kuis -->
+        <div class="card" id="quiz-screen" style="display: none;">
+            <div class="quiz-header">
+                <span class="badge-bab" id="bab-badge">Bab 10: Mad & Qashr</span>
+                <span class="progress-text" id="progress-text">Soal 1 dari 15</span>
+            </div>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+
+            <div class="question-text" id="question-text"></div>
+
+            <div class="options-list" id="options-list"></div>
+
+            <div class="explanation-box" id="explanation-box">
+                <h4>✦ Pembahasan:</h4>
+                <p id="explanation-text"></p>
+            </div>
+
+            <div class="next-btn-container" id="next-btn-container">
+                <button class="btn" id="next-btn" onclick="nextQuestion()">Soal Berikutnya →</button>
+            </div>
+        </div>
+
+        <!-- Halaman Hasil Akhir -->
+        <div class="card result-box" id="result-screen">
+            <div class="score-circle">
+                <span id="final-score">0</span>
+                <small>Nilai Akhir</small>
+            </div>
+            <div class="result-message" id="result-message">MasyaAllah, Barakallahu Fiik!</div>
+            <p class="result-detail" id="result-detail">Anda menjawab benar 0 dari 15 soal.</p>
+            <button class="btn" onclick="restartQuiz()">Ulangi Latihan</button>
+        </div>
+    </main>
+
+    <footer>
+        Tahsin Ummahat Bunyu
+    </footer>
+
+    <script>
+        const quizData = [
+            // BAB 10: MAD & QASHR (5 Soal)
+            {
+                bab: "Bab 10: Mad & Qashr",
+                question: "Apa istilah yang digunakan Imam Ibnul Jazariy untuk jenis mad yang wajib dipanjangkan ketika huruf mad bertemu dengan sukun asli dalam satu kata (seperti <span class='arab'>الْحَاقَّةُ</span> atau <span class='arab'>آلْآنَ</span>)?",
+                options: [
+                    "Mad Lazim",
+                    "Mad Jaiz Munfashil",
+                    "Mad 'Aridh Lissukun",
+                    "Mad Thabi'i"
+                ],
+                correct: 0,
+                explanation: "Imam Ibnul Jazariy menyebutkan: 'Wal-maddu lazimun wa wajibun ata, wa ja-izun wa qashrun tsabata' — Mad Lazim berlaku apabila huruf mad bertemu sukun asli (baik pada kata maupun huruf muqaththa'ah) dan panjangnya 6 harakat."
+            },
+            {
+                bab: "Bab 10: Mad & Qashr",
+                question: "Jenis mad apakah yang disebut 'Wajib' dalam Matan Al-Muqaddimah, di mana huruf mad dan hamzah berkumpul dalam satu kata (seperti <span class='arab'>جَاءَ</span> dan <span class='arab'>السَّمَاءِ</span>)?",
+                options: [
+                    "Mad Jaiz Munfashil",
+                    "Mad Wajib Muttashil",
+                    "Mad Badal",
+                    "Mad Lin"
+                ],
+                correct: 1,
+                explanation: "Bunyi matannya: 'Fawajibun in ja'a qabla hamzati, muttashilan in jumi'a bikilmati' — Disebut Mad Wajib (Muttashil) apabila huruf mad datang sebelum hamzah dan keduanya berkumpul dalam satu kata."
+            },
+            {
+                bab: "Bab 10: Mad & Qashr",
+                question: "Ketika huruf mad berada di akhir suatu kata dan hamzah berada di awal kata berikutnya (seperti <span class='arab'>بِمَا أُنْزِلَ</span>), hukum mad apa yang berlaku menurut matan?",
+                options: [
+                    "Mad Lazim Kalimi Mutsaqqal",
+                    "Mad Jaiz Munfashil (boleh dipanjangkan atau dibaca qashr sesuai riwayat)",
+                    "Mad Wajib Muttashil",
+                    "Mad 'Iwadh"
+                ],
+                correct: 1,
+                explanation: "Dalam matan disebutkan: 'Wa ja-izun idza ata munfashila, au 'aradhas-sukunu waqfan musjala' — Mad Jaiz terjadi apabila huruf mad dan hamzah terpisah di dua kata (Munfashil)."
+            },
+            {
+                bab: "Bab 10: Mad & Qashr",
+                question: "Selain Mad Munfashil, kondisi apa lagi yang dikategorikan oleh Imam Ibnul Jazariy ke dalam hukum Mad Jaiz?",
+                options: [
+                    "Apabila huruf bertasydid berada di awal ayat",
+                    "Apabila sukun baru muncul karena berhenti (waqaf) pada akhir kata (Mad 'Aridh Lissukun)",
+                    "Apabila tanwin fathah dibaca waqaf",
+                    "Apabila huruf mad bertemu huruf berharakat fathah"
+                ],
+                correct: 1,
+                explanation: "Bunyi matannya: '...au 'aradhas-sukunu waqfan musjala' — Yaitu Mad 'Aridh Lissukun, ketika sukun muncul secara tidak asli karena pembaca berhenti (waqaf) pada kata tersebut (boleh 2, 4, atau 6 harakat)."
+            },
+            {
+                bab: "Bab 10: Mad & Qashr",
+                question: "Apa arti istilah 'Qashr' (<span class='arab'>قَصْر</span>) dalam pembahasan Bab Mad di Matan Al-Muqaddimah?",
+                options: [
+                    "Memanjangkan suara hingga 6 harakat penuh",
+                    "Membaca huruf mad dengan kadar panjang aslinya saja (2 harakat) tanpa tambahan panjang",
+                    "Menghilangkan bunyi huruf mad sama sekali",
+                    "Menghentikan bacaan dengan saktah"
+                ],
+                correct: 1,
+                explanation: "Dalam ilmu tajwid dan qira'at, Qashr berarti menetapkan panjang huruf mad pada ukuran dasarnya yaitu 2 harakat (1 alif), tanpa memanjangkannya melebihi kadar tersebut."
+            },
+
+            // BAB 11: WAQAF & IBTIDA' (5 Soal)
+            {
+                bab: "Bab 11: Waqaf & Ibtida'",
+                question: "Setelah menguasai tajwid huruf, pengetahuan penting apakah yang ditegaskan Imam Ibnul Jazariy wajib diketahui oleh pembaca Al-Qur'an?",
+                options: [
+                    "Mengetahui tempat berhenti (Waqaf) dan tempat memulai kembali bacaan (Ibtida')",
+                    "Menghafal seluruh nama perawi hadits",
+                    "Menguasai ilmu nahwu tingkat lanjut saja",
+                    "Membaca Al-Qur'an dengan satu tarikan nafas panjang"
+                ],
+                correct: 0,
+                explanation: "Imam Ibnul Jazariy berkata: 'Wa ba'da tajwidika lil-hurufi, la budda min ma'rifatil wuqufi, wal-ibtida-i...' — Setelah memperbaiki tajwid huruf, wajib mengetahui kaidah waqaf dan ibtida'."
+            },
+            {
+                bab: "Bab 11: Waqaf & Ibtida'",
+                question: "Dalam Matan Al-Muqaddimah, waqaf yang diperbolehkan (ikhtiyari) dibagi menjadi tiga tingkatan, yaitu...",
+                options: [
+                    "Waqaf Lazim, Waqaf Mamnu', dan Waqaf Jaiz",
+                    "Waqaf Tam, Waqaf Kafi, dan Waqaf Hasan",
+                    "Waqaf Saktah, Waqaf Qath', dan Waqaf Washal",
+                    "Waqaf Muthlaq, Waqaf Mu'anaqah, dan Waqaf Qabih"
+                ],
+                correct: 1,
+                explanation: "Bunyi matannya: 'Wa hiya tuqsamu idzan tsalatsah: tammun wa kafin wa hasan' — Waqaf ikhtiyari terbagi tiga: Tam (sempurna), Kafi (cukup), dan Hasan (baik)."
+            },
+            {
+                bab: "Bab 11: Waqaf & Ibtida'",
+                question: "Bagaimanakah ciri-ciri Waqaf Tam (sempurna) menurut penjelasan kaidah Waqaf & Ibtida'?",
+                options: [
+                    "Berhenti pada kata yang kalimat setelahnya masih terikat secara lafaz dan makna",
+                    "Berhenti pada akhir suatu pembahasan yang sudah tidak memiliki keterkaitan lafaz maupun makna dengan ayat berikutnya",
+                    "Berhenti di tengah kata yang merusak arti",
+                    "Berhenti karena kehabisan nafas secara mendadak"
+                ],
+                correct: 1,
+                explanation: "Waqaf Tam adalah berhenti pada kalimat yang sudah sempurna susunan bahasanya (lafaz) dan maknanya, sehingga sangat baik untuk berhenti di sana dan memulai dari kata setelahnya."
+            },
+            {
+                bab: "Bab 11: Waqaf & Ibtida'",
+                question: "Apabila pembaca berhenti pada Waqaf Hasan di tengah ayat (seperti berhenti pada lafaz <span class='arab'>الْحَمْدُ لِلَّهِ</span>), bagaimanakah cara memulai kembali bacaannya (Ibtida')?",
+                options: [
+                    "Langsung melanjutkan dari kata berikutnya (<span class='arab'>رَبِّ الْعَالَمِينَ</span>) tanpa mengulang",
+                    "Wajib mengulang dari kata sebelumnya agar susunan kalimat tetap utuh, kecuali jika berhenti di akhir ayat",
+                    "Berhenti total dan menutup bacaan",
+                    "Melompati ayat berikutnya"
+                ],
+                correct: 1,
+                explanation: "Dalam matan disebutkan: 'Fa in lam yujad ta'alluqun au kana ma'nan fabtadi, fat-tammu fal-kafi wa lafzhan famna'an illa ru-usal ayi jawwiz fal-hasan' — Jika masih terikat secara lafaz (Waqaf Hasan di tengah ayat), tidak boleh langsung memulai kata berikutnya melainkan harus diulang, kecuali pada akhir ayat (ru'usul ayi)."
+            },
+            {
+                bab: "Bab 11: Waqaf & Ibtida'",
+                question: "Disebut apakah berhenti pada suatu kata yang merusak makna atau memberikan pemahaman yang keliru (seperti berhenti pada <span class='arab'>لَا تَقْرَبُوا الصَّلَاةَ</span>)?",
+                options: [
+                    "Waqaf Kafi",
+                    "Waqaf Qabih (buruk/tercela)",
+                    "Waqaf Tam",
+                    "Waqaf Jaiz"
+                ],
+                correct: 1,
+                explanation: "Imam Ibnul Jazariy menyebutnya: 'Wa ghairu ma tamma qabihun wa lahu, al-waqfu mudhtharra wa yubda qablahu' — Waqaf yang tidak sempurna dan merusak arti disebut Qabih; tidak boleh sengaja berhenti di situ kecuali darurat (kehabisan nafas), dan wajib mengulang dari kata sebelumnya."
+            },
+
+            // BAB 12: MAQTHU' & MAUSHUL (5 Soal)
+            {
+                bab: "Bab 12: Maqthu' & Maushul",
+                question: "Apa yang dimaksud dengan pembahasan 'Al-Maqthu' wal-Maushul' (<span class='arab'>الْمَقْطُوعُ وَالْمَوْصُولُ</span>) dalam Matan Al-Muqaddimah?",
+                options: [
+                    "Kaidah memanjangkan dan memendekkan harakat mad",
+                    "Pengetahuan tentang kata-kata dalam Mushaf Utsmani yang ditulis terpisah (maqthu') dan yang ditulis bersambung (maushul)",
+                    "Hukum menyambung dua surah dengan basmalah",
+                    "Cara membaca huruf-huruf di awal surah"
+                ],
+                correct: 1,
+                explanation: "Imam Ibnul Jazariy berkata: 'Wa'rif limaqthu'in wa maushulin wa ta, fi mush-hafil imami fima qad ata' — Ketahuilah kata-kata yang ditulis terpisah dan bersambung dalam Mushaf Imam (Utsmani)."
+            },
+            {
+                bab: "Bab 12: Maqthu' & Maushul",
+                question: "Mengapa seorang pembaca Al-Qur'an perlu mempelajari kaidah kata yang ditulis terpisah (Maqthu') dan bersambung (Maushul) dalam rasm mushaf?",
+                options: [
+                    "Untuk menentukan apakah boleh berhenti (waqaf) pada bagian pertama kata tersebut saat darurat atau pengujian",
+                    "Untuk mengubah harakat akhir setiap kata",
+                    "Agar dapat menulis ulang mushaf tanpa melihat contoh",
+                    "Karena mempengaruhi hukum tafkhim dan tarqiq"
+                ],
+                correct: 0,
+                explanation: "Manfaat utama mengetahui Maqthu' dan Maushul adalah dalam kaitannya dengan Waqaf: jika ditulis terpisah (maqthu'), pembaca boleh berhenti pada kata pertama saat darurat; jika ditulis bersambung (maushul), harus berhenti pada akhir gabungan kata tersebut."
+            },
+            {
+                bab: "Bab 12: Maqthu' & Maushul",
+                question: "Pada gabungan kata <span class='arab'>أَنْ لَا</span> (An La), berapa tempatkah dalam Al-Qur'an yang disebutkan oleh Imam Ibnul Jazariy ditulis secara terpisah (<span class='arab'>أَنْ لَا</span>)?",
+                options: [
+                    "Hanya 2 tempat",
+                    "10 tempat (seperti <span class='arab'>أَنْ لَا أَقُولَ</span> dan <span class='arab'>أَنْ لَا يَعْبُدُوا</span>)",
+                    "Seluruh ayat dalam Al-Qur'an ditulis terpisah",
+                    "Tidak ada yang ditulis terpisah"
+                ],
+                correct: 1,
+                explanation: "Dalam matan disebutkan: 'Faqtha' bi'asyri kalimatin an la, ma' malja-a wa la ilaha illa...' — Tulislah secara terpisah (maqthu') kata 'An La' pada sepuluh tempat di dalam Al-Qur'an."
+            },
+            {
+                bab: "Bab 12: Maqthu' & Maushul",
+                question: "Bagaimanakah penulisan kata <span class='arab'>بِئْسَمَا</span> pada firman Allah <span class='arab'>قُلْ بِئْسَمَا يَأْمُرُكُمْ بِهِ إِيمَانُكُمْ</span> (QS. Al-Baqarah: 93) dalam Mushaf Utsmani?",
+                options: [
+                    "Ditulis bersambung (Maushul) menjadi satu kata <span class='arab'>بِئْسَمَا</span>",
+                    "Ditulis terpisah menjadi <span class='arab'>بِئْسَ مَا</span>",
+                    "Dihilangkan huruf mim-nya",
+                    "Ditulis dengan alif di tengahnya"
+                ],
+                correct: 0,
+                explanation: "Bunyi matannya: 'Wa shil fa-illam hud-a allan naj'ala... wa qul bi'sama wal-washlu shif' — Kata <span class='arab'>بِئْسَمَا</span> pada QS. Al-Baqarah ayat 93 ditulis bersambung (maushul)."
+            },
+            {
+                bab: "Bab 12: Maqthu' & Maushul",
+                question: "Bagaimana penulisan gabungan huruf jar <span class='arab'>عَنْ</span> dan <span class='arab'>مَنْ</span> pada firman Allah <span class='arab'>وَيَصْرِفُهُ عَنْ مَنْ يَشَاءُ</span> (QS. An-Nur: 43)?",
+                options: [
+                    "Ditulis bersambung (<span class='arab'>عَمَّنْ</span>)",
+                    "Ditulis terpisah (<span class='arab'>عَنْ مَنْ</span>) pada dua tempat termasuk ayat tersebut",
+                    "Ditulis tanpa huruf nun sukun",
+                    "Ditulis dengan hamzah washal"
+                ],
+                correct: 1,
+                explanation: "Dalam matan disebutkan: 'Wa 'an manin-nuha...' — Kata <span class='arab'>عَنْ مَنْ</span> ditulis terpisah (maqthu') hanya pada dua tempat dalam Al-Qur'an, yaitu QS. An-Nur: 43 dan QS. An-Najm: 29 (<span class='arab'>عَنْ مَنْ تَوَلَّى</span>)."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        const startScreen = document.getElementById("start-screen");
+        const quizScreen = document.getElementById("quiz-screen");
+        const resultScreen = document.getElementById("result-screen");
+
+        const babBadge = document.getElementById("bab-badge");
+        const progressText = document.getElementById("progress-text");
+        const progressBar = document.getElementById("progress-bar");
+        const questionText = document.getElementById("question-text");
+        const optionsList = document.getElementById("options-list");
+        const explanationBox = document.getElementById("explanation-box");
+        const explanationText = document.getElementById("explanation-text");
+        const nextBtnContainer = document.getElementById("next-btn-container");
+        const nextBtn = document.getElementById("next-btn");
+
+        function startQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            startScreen.style.display = "none";
+            resultScreen.style.display = "none";
+            quizScreen.style.display = "block";
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = quizData[currentQuestion];
+
+            babBadge.textContent = q.bab;
+            progressText.textContent = `Soal ${currentQuestion + 1} dari ${quizData.length}`;
+            progressBar.style.width = `${((currentQuestion) / quizData.length) * 100}%`;
+
+            questionText.innerHTML = q.question;
+            optionsList.innerHTML = "";
+            explanationBox.style.display = "none";
+            nextBtnContainer.style.display = "none";
+
+            const letters = ["A", "B", "C", "D"];
+
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerHTML = `<span class="option-letter">${letters[index]}</span><span>${opt}</span>`;
+                btn.onclick = () => selectAnswer(index, btn);
+                optionsList.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selectedIndex, selectedBtn) {
+            const q = quizData[currentQuestion];
+            const allButtons = optionsList.querySelectorAll(".option-btn");
+
+            allButtons.forEach(btn => btn.disabled = true);
+
+            if (selectedIndex === q.correct) {
+                selectedBtn.classList.add("correct");
+                score++;
+            } else {
+                selectedBtn.classList.add("wrong");
+                allButtons[q.correct].classList.add("correct");
+            }
+
+            explanationText.innerHTML = q.explanation;
+            explanationBox.style.display = "block";
+
+            if (currentQuestion === quizData.length - 1) {
+                nextBtn.innerHTML = "Lihat Hasil Akhir →";
+            } else {
+                nextBtn.innerHTML = "Soal Berikutnya →";
+            }
+            nextBtnContainer.style.display = "block";
+            progressBar.style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            quizScreen.style.display = "none";
+            resultScreen.style.display = "block";
+
+            const finalPercentage = Math.round((score / quizData.length) * 100);
+            document.getElementById("final-score").textContent = finalPercentage;
+            document.getElementById("result-detail").textContent = `Anda menjawab benar ${score} dari ${quizData.length} soal.`;
+
+            const msgEl = document.getElementById("result-message");
+            if (finalPercentage === 100) {
+                msgEl.textContent = "Mumtaz! Pemahaman Anda Sangat Sempurna!";
+            } else if (finalPercentage >= 80) {
+                msgEl.textContent = "MasyaAllah, Hasil Sangat Baik!";
+            } else if (finalPercentage >= 60) {
+                msgEl.textContent = "Cukup Baik, Terus Semangat Muraja'ah!";
+            } else {
+                msgEl.textContent = "Tetap Semangat Belajar, Mari Ulangi Kembali!";
+            }
+        }
+
+        function restartQuiz() {
+            startQuiz();
+        }
+    </script>
+</body>
+</html>

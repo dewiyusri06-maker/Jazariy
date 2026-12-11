@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tajwid - Portal Kuis Matan Al-Muqaddimah Al-Jazariyyah</title>
+    <style>
+        :root {
+            --bg-cream: #FDF8F5;
+            --card-white: #FFFFFF;
+            --pastel-mint: #D4E9E2;
+            --pastel-mint-dark: #74A892;
+            --pastel-peach: #FCE1D6;
+            --pastel-peach-dark: #E08E79;
+            --pastel-lavender: #E6E0F8;
+            --pastel-lavender-dark: #8C7AE6;
+            --pastel-yellow: #FCF4D6;
+            --pastel-yellow-dark: #D4B459;
+            --text-dark: #3D4A48;
+            --text-muted: #6E7B79;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-cream);
+            background-image: radial-gradient(var(--pastel-mint) 1.5px, transparent 1.5px), radial-gradient(var(--pastel-peach) 1.5px, var(--bg-cream) 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            background: linear-gradient(135deg, var(--pastel-mint), var(--pastel-lavender), var(--pastel-peach));
+            padding: 28px 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-bottom: 3px solid #FFF;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #3D5A58;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1rem;
+            color: #5C7674;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+
+        .ornament {
+            display: inline-block;
+            vertical-align: middle;
+            margin: 0 8px;
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 960px;
+            padding: 32px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .intro-banner {
+            background: var(--card-white);
+            border: 2px solid var(--pastel-mint);
+            border-radius: 24px;
+            padding: 24px 28px;
+            text-align: center;
+            max-width: 760px;
+            width: 100%;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(116, 168, 146, 0.1);
+        }
+
+        .intro-banner h2 {
+            font-size: 1.45rem;
+            color: #3D5A58;
+            margin-bottom: 8px;
+        }
+
+        .intro-banner p {
+            font-size: 0.96rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .stats-pill {
+            display: inline-flex;
+            gap: 14px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .pill {
+            background: var(--bg-cream);
+            border: 1.5px dashed var(--pastel-mint-dark);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #4D6B67;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            width: 100%;
+        }
+
+        @media (min-width: 640px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 900px) {
+            .menu-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .module-card {
+            background: var(--card-white);
+            border-radius: 22px;
+            padding: 24px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.04);
+            border: 2px solid transparent;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 28px rgba(116, 168, 146, 0.16);
+        }
+
+        .card-mint { border-color: var(--pastel-mint); }
+        .card-lavender { border-color: var(--pastel-lavender); }
+        .card-peach { border-color: var(--pastel-peach); }
+        .card-yellow { border-color: var(--pastel-yellow); }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .badge-mint { background: var(--pastel-mint); color: #2E5A4C; }
+        .badge-lavender { background: var(--pastel-lavender); color: #4D3C9E; }
+        .badge-peach { background: var(--pastel-peach); color: #9C4834; }
+        .badge-yellow { background: var(--pastel-yellow); color: #8A6D1B; }
+
+        .soal-count {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .module-card h3 {
+            font-size: 1.15rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .bab-list {
+            list-style: none;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        .bab-list li::before {
+            content: "✦ ";
+            color: var(--pastel-mint-dark);
+            font-weight: bold;
+        }
+
+        .btn-link {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #FFF;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .btn-link:hover {
+            opacity: 0.92;
+            transform: scale(1.02);
+        }
+
+        .btn-mint { background: linear-gradient(135deg, var(--pastel-mint-dark), #5A917B); }
+        .btn-lavender { background: linear-gradient(135deg, var(--pastel-lavender-dark), #7360D8); }
+        .btn-peach { background: linear-gradient(135deg, var(--pastel-peach-dark), #D1735C); }
+        .btn-yellow { background: linear-gradient(135deg, var(--pastel-yellow-dark), #BFA043); }
+
+        .helper-note {
+            margin-top: 28px;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1.5px dashed var(--pastel-lavender-dark);
+            border-radius: 16px;
+            padding: 14px 20px;
+            font-size: 0.88rem;
+            color: #5C6866;
+            text-align: center;
+            max-width: 760px;
+        }
+
+        footer {
+            width: 100%;
+            text-align: center;
+            padding: 18px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-top: 2px solid var(--pastel-peach);
+            font-weight: 700;
+            color: #5C7674;
+            font-size: 0.95rem;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>
+            <svg class="ornament" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3D5A58" stroke-width="2">
+                <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"></polygon>
+            </svg>
+            Tajwid
+            <svg class="ornament" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3D5A58" stroke-width="2">
+                <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"></polygon>
+            </svg>
+        </h1>
+        <p>Portal Kuis Edukasi Matan Al-Muqaddimah Al-Jazariyyah</p>
+    </header>
+
+    <main>
+        <section class="intro-banner">
+            <svg width="52" height="52" viewBox="0 0 64 64" fill="none" style="margin-bottom: 10px;">
+                <rect x="16" y="16" width="32" height="32" rx="4" fill="#FCE1D6" stroke="#E08E79" stroke-width="2.5"/>
+                <rect x="16" y="16" width="32" height="32" rx="4" transform="rotate(45 32 32)" fill="#D4E9E2" fill-opacity="0.85" stroke="#74A892" stroke-width="2.5"/>
+                <circle cx="32" cy="32" r="6" fill="#FFFFFF" stroke="#8C7AE6" stroke-width="2"/>
+            </svg>
+            <h2>Ahlan wa Sahlan!</h2>
+            <p>Pilih modul latihan kuis interaktif berdasarkan urutan bab dalam <strong>Matan Al-Muqaddimah</strong> karya Imam Ibnul Jazariy rahimahullah beserta bab pelengkap (<em>Tatimmat</em>) Syekh Dr. Ayman Rusydi Suwaid.</p>
+            <div class="stats-pill">
+                <span class="pill">6 Modul Latihan</span>
+                <span class="pill">18 Bab Pembahasan</span>
+                <span class="pill">90 Soal Pilihan Ganda</span>
+            </div>
+        </section>
+
+        <div class="menu-grid">
+            <!-- Bagian 1 -->
+            <div class="module-card card-mint">
+                <div>
+                    <div class="card-top">
+                        <span class="badge badge-mint">Bagian 1</span>
+                        <span class="soal-count">15 Soal</span>
+                    </div>
+                    <h3>Fondasi Makhraj, Sifat & Tajwid</h3>
+                    <ul class="bab-list">
+                        <li>Bab Makharijul Huruf</li>
+                        <li>Bab Shifatul Huruf</li>
+                        <li>Bab Tajwid</li>
+                    </ul>
+                </div>
+                <a href="kuis-tajwid-jazariyyah.html" class="btn-link btn-mint">Mulai Bagian 1 →</a>
+            </div>
+
+            <!-- Bagian 2 -->
+            <div class="module-card card-lavender">
+                <div>
+                    <div class="card-top">
+                        <span class="badge badge-lavender">Bagian 2</span>
+                        <span class="soal-count">15 Soal</span>
+                    </div>
+                    <h3>Tebal-Tipis, Ra', Lam & Ahkam</h3>
+                    <ul class="bab-list">
+                        <li>Bab Tafkhim & Tarqiq</li>
+                        <li>Bab Hukum Huruf Ra'</li>
+                        <li>Bab Hukum Lam & Ahkam</li>
+                    </ul>
+                </div>
+                <a href="kuis-tajwid-jazariyyah-bagian-2.html" class="btn-link btn-lavender">Mulai Bagian 2 →</a>
+            </div>
+
+            <!-- Bagian 3 -->
+            <div class="module-card card-peach">
+                <div>
+                    <div class="card-top">
+                        <span class="badge badge-peach">Bagian 3</span>
+                        <span class="soal-count">15 Soal</span>
+                    </div>
+                    <h3>Dhad-Zha, Ghunnah & Sukun</h3>
+                    <ul class="bab-list">
+                        <li>Bab Dhad & Zha</li>
+                        <li>Bab Nun & Mim Bertasydid</li>
+                        <li>Bab Hukum Mim & Nun Sukun</li>
+                    </ul>
+                </div>
+                <a href="kuis-tajwid-jazariyyah-bagian-3.html" class="btn-link btn-peach">Mulai Bagian 3 →</a>
+            </div>
+
+            <!-- Bagian 4 -->
+            <div class="module-card card-mint">
+                <div>
+                    <div class="card-top">
+                        <span class="badge badge-mint">Bagian 4</span>
+                        <span class="soal-count">15 Soal</span>
+                    </div>
+                    <h3>Mad, Waqaf & Rasm Mushaf</h3>
+                    <ul class="bab-list">
+                        <li>Bab Mad & Qashr</li>
+                        <li>Bab Waqaf & Ibtida'</li>
+                        <li>Bab Maqthu' & Maushul</li>
+                    </ul>
+                </div>
+                <a href="kuis-tajwid-jazariyyah-bagian-4.html" class="btn-link btn-mint">Mulai Bagian 4 →</a>
+            </div>
+
+            <!-- Bagian 5 -->
+            <div class="module-card card-lavender">
+                <div>
+                    <div class="card-top">
+                        <span class="badge badge-lavender">Bagian 5 (Penutup)</span>
+                        <span class="soal-count">15 Soal</span>
+                    </div>
+                    <h3>Ta' Ta'nits, Hamzah & Waqaf Akhir</h3>
+                    <ul class="bab-list">
+                        <li>Bab Ta' Ta'nits (Ta'at)</li>
+                        <li>Bab Hamzah Washal</li>
+                        <li>Bab Waqaf Akhir Kata (Raum & Isymam)</li>
+                    </ul>
+                </div>
+                <a href="kuis-tajwid-jazariyyah-bagian-5-penutup.html" class="btn-link btn-lavender">Mulai Bagian 5 →</a>
+            </div>
+
+            <!-- Bab Tatimmat -->
+            <div class="module-card card-yellow">
+                <div>
+                    <div class="card-top">
+                        <span class="badge badge-yellow">Tatimmat</span>
+                        <span class="soal-count">15 Soal</span>
+                    </div>
+                    <h3>Pelengkap Syarah Syekh Ayman Suwaid</h3>
+                    <ul class="bab-list">
+                        <li>Itmamul Harakat</li>
+                        <li>Maratib Tafkhim</li>
+                        <li>Al-Kalimat Al-Mu'annatsah</li>
+                    </ul>
+                </div>
+                <a href="kuis-tajwid-jazariyyah-tatimmat.html" class="btn-link btn-yellow">Mulai Tatimmat →</a>
+            </div>
+        </div>
+
+        <div class="helper-note">
+            <strong>Petunjuk Penggunaan:</strong> Pastikan seluruh file kuis (<code>kuis-tajwid-jazariyyah.html</code>, <code>bagian-2</code>, <code>bagian-3</code>, <code>bagian-4</code>, <code>bagian-5-penutup</code>, dan <code>tatimmat</code>) disimpan di dalam <strong>satu folder yang sama</strong> dengan file <code>index.html</code> ini agar semua tombol tautan dapat terbuka langsung.
+        </div>
+    </main>
+
+    <footer>
+        Tahsin Ummahat Bunyu
+    </footer>
+
+</body>
+</html>
